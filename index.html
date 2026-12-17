@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOODORA — Good Food. Great Moments.</title>
+
+  <!-- Google Fonts: Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F0',
+            beige: '#F0EBDD',
+            forest: '#183D32',
+            'forest-light': '#245748',
+            tomato: '#E45B43',
+            'tomato-dark': '#C94630',
+            gold: '#E8B85B',
+            charcoal: '#242820',
+            muted: '#6E6D66'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Poppins"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #FAF7F0;
+      --beige: #F0EBDD;
+      --forest: #183D32;
+      --tomato: #E45B43;
+      --gold: #E8B85B;
+      --charcoal: #242820;
+    }
+
+    html, body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for horizontal category strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Organic decorative shapes */
+    .blob-shape {
+      border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float { animation: floatY 4.5s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatY 5.2s ease-in-out infinite 1.2s; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card hover zoom */
+    .img-zoom {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.07);
+    }
+
+    /* Modal transition */
+    .modal-panel {
+      animation: popIn 0.25s ease forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Toast */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: slideUp 0.25s ease forwards; }
+
+    /* Subtle dot grid for promo */
+    .promo-pattern {
+      background-image: radial-gradient(rgba(232, 184, 91, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal antialiased">
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <span class="w-10 h-10 rounded-full bg-forest text-gold flex items-center justify-center shadow-sm transition-transform group-hover:rotate-6">
+            <i class="fa-solid fa-utensils text-sm"></i>
+          </span>
+          <div class="leading-none">
+            <span class="font-serif text-2xl font-bold tracking-wide text-forest">FOODORA</span>
+            <span class="block text-[9px] uppercase tracking-[0.2em] text-tomato font-semibold mt-0.5">Artisan Kitchen</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-forest">
+          <a href="#home" class="hover:text-tomato transition-colors">Home</a>
+          <a href="#explore" class="hover:text-tomato transition-colors">Explore Food</a>
+          <a href="#restaurants" class="hover:text-tomato transition-colors">Restaurants</a>
+          <a href="#offers" class="hover:text-tomato transition-colors">Offers</a>
+          <a href="#about" class="hover:text-tomato transition-colors">About</a>
+          <a href="#tracking" class="hover:text-tomato transition-colors">Track Order</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openSearchModal()" class="w-10 h-10 rounded-full border border-forest/15 bg-white/80 text-forest hover:bg-forest hover:text-cream transition flex items-center justify-center" title="Search Food">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </button>
+
+          <button onclick="openWishlistDrawer()" class="relative w-10 h-10 rounded-full border border-forest/15 bg-white/80 text-forest hover:bg-forest hover:text-cream transition hidden sm:flex items-center justify-center" title="Wishlist">
+            <i class="fa-regular fa-heart text-sm"></i>
+            <span id="headerWishCount" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-charcoal text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button onclick="openLoginModal()" id="headerLoginBtn" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-forest/20 text-forest text-xs font-semibold hover:bg-forest hover:text-cream transition">
+            <i class="fa-regular fa-user"></i>
+            <span id="loginLabel">Login</span>
+          </button>
+
+          <button onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition shadow-sm">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="headerCartCount" class="min-w-[20px] h-5 px-1.5 rounded-full bg-tomato text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full border border-forest/15 bg-white/80 text-forest flex items-center justify-center" aria-label="Menu">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars-staggered"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cream border-t border-forest/10 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-sm font-medium text-forest hover:bg-beige">Home</a>
+      <a href="#explore" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-sm font-medium text-forest hover:bg-beige">Explore Food</a>
+      <a href="#restaurants" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-sm font-medium text-forest hover:bg-beige">Restaurants</a>
+      <a href="#offers" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-sm font-medium text-forest hover:bg-beige">Offers</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-sm font-medium text-forest hover:bg-beige">About</a>
+      <a href="#tracking" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-sm font-medium text-forest hover:bg-beige">Track Order</a>
+      <div class="flex gap-2 pt-2">
+        <button onclick="toggleMobileMenu(); openLoginModal();" class="flex-1 py-2.5 rounded-full border border-forest text-forest text-xs font-semibold">Login / Profile</button>
+        <button onclick="toggleMobileMenu(); openWishlistDrawer();" class="flex-1 py-2.5 rounded-full bg-beige text-forest text-xs font-semibold">Wishlist</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION (Asymmetric Editorial Layout)
+    ========================================================== -->
+    <section id="home" class="relative overflow-hidden py-12 lg:py-20">
+      <!-- Organic background blobs -->
+      <div class="hidden lg:block absolute -top-20 -right-24 w-[480px] h-[480px] bg-beige blob-shape opacity-90 -z-10"></div>
+      <div class="hidden lg:block absolute bottom-6 left-10 w-36 h-36 bg-gold/25 blob-shape -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest/10 text-forest text-xs font-semibold tracking-widest uppercase">
+              <span class="w-2 h-2 rounded-full bg-tomato"></span>
+              Freshly Made For You
+            </span>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-forest leading-[1.12]">
+              Delicious Food Is <em class="text-tomato font-semibold italic">Always</em> A Good Idea.
+            </h1>
+
+            <p class="text-muted text-sm sm:text-base max-w-xl leading-relaxed">
+              Experience handcrafted comfort food from Gandhinagar's finest neighbourhood kitchens. Fresh local ingredients, warm delivery, and unforgettable flavours right to your table.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#explore" class="px-7 py-3.5 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-light transition shadow-md hover:-translate-y-0.5">
+                Explore Menu
+              </a>
+              <a href="#restaurants" class="px-7 py-3.5 rounded-full bg-tomato text-white text-sm font-semibold hover:bg-tomato-dark transition shadow-md hover:-translate-y-0.5">
+                Order Now <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+              </a>
+            </div>
+
+            <!-- Customer Rating & Delivery Info -->
+            <div class="flex flex-wrap items-center gap-6 pt-5 border-t border-forest/10">
+              <div class="flex items-center gap-3">
+                <div class="flex -space-x-2">
+                  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer" class="w-9 h-9 rounded-full border-2 border-cream object-cover" />
+                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer" class="w-9 h-9 rounded-full border-2 border-cream object-cover" />
+                  <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Customer" class="w-9 h-9 rounded-full border-2 border-cream object-cover" />
+                </div>
+                <div>
+                  <div class="flex items-center gap-1 text-gold text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span class="text-forest font-bold ml-1">4.9</span>
+                  </div>
+                  <p class="text-[11px] text-muted">12,500+ happy diners</p>
+                </div>
+              </div>
+              <div class="h-8 w-px bg-forest/15 hidden sm:block"></div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-beige flex items-center justify-center text-forest">
+                  <i class="fa-solid fa-clock text-sm"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-forest">25–30 min</p>
+                  <p class="text-[11px] text-muted">Average delivery</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Asymmetric Photography -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-lg lg:max-w-none">
+              <div class="rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-beige">
+                <img
+                  src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=85"
+                  alt="Gourmet burger and crispy fries"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Discount Badge -->
+              <div class="animate-float absolute -top-4 -right-2 sm:-right-4 bg-tomato text-white px-4 py-2.5 rounded-2xl shadow-xl border-2 border-cream text-center">
+                <span class="block text-[10px] uppercase tracking-widest opacity-90">Special</span>
+                <span class="font-serif text-xl font-bold leading-tight">30% OFF</span>
+              </div>
+
+              <!-- Floating Food Card 1 -->
+              <div class="animate-float-delayed hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 bg-white p-2.5 pr-4 rounded-2xl shadow-xl border border-forest/5">
+                <img
+                  src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=160&q=80"
+                  alt="Wood-fired Pizza"
+                  class="w-12 h-12 rounded-xl object-cover"
+                />
+                <div>
+                  <p class="text-xs font-semibold text-forest">Margherita Pizza</p>
+                  <p class="text-[11px] text-tomato font-bold">₹249 • ★ 4.8</p>
+                </div>
+              </div>
+
+              <!-- Floating Food Card 2 -->
+              <div class="animate-float hidden sm:flex items-center gap-2.5 absolute top-1/2 -right-6 bg-white p-2 pr-3.5 rounded-2xl shadow-xl border border-forest/5">
+                <img
+                  src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=160&q=80"
+                  alt="Royal Biryani"
+                  class="w-10 h-10 rounded-full object-cover"
+                />
+                <div>
+                  <p class="text-[11px] font-semibold text-forest leading-tight">Hot Biryani</p>
+                  <p class="text-[10px] text-muted">Just ordered</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOD CATEGORIES (Single-Line Round Strip, Hidden Scrollbar)
+    ========================================================== -->
+    <section id="categories" class="py-12 bg-beige/75 border-y border-forest/5 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-6 gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold mb-1">Curated Cravings</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">What Are You Craving Today?</h2>
+          </div>
+          <button onclick="clearAllFilters()" class="text-xs sm:text-sm font-semibold text-forest hover:text-tomato transition whitespace-nowrap">
+            View All <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+
+        <div id="categoriesStrip" class="flex flex-nowrap items-start gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         POPULAR RESTAURANTS (8 Unique Cards)
+    ========================================================== -->
+    <section id="restaurants" class="py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold mb-1">Handpicked Kitchens</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">Popular Restaurants</h2>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
+            <input
+              id="restaurantSearch"
+              type="text"
+              placeholder="Search restaurants..."
+              oninput="renderRestaurants()"
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-forest/15 text-xs focus:outline-none focus:border-forest"
+            />
+          </div>
+        </div>
+
+        <div id="restaurantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 8 Restaurants Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROMOTIONAL BANNER (Forest Green + FOOD30)
+    ========================================================== -->
+    <section id="offers" class="py-8 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-[2.5rem] bg-forest promo-pattern overflow-hidden shadow-2xl grid lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-8 sm:p-12 lg:p-14 text-cream space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold tracking-widest uppercase">
+              Limited Time Feast Deal
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+              Good Food Deserves <span class="text-gold italic">Great Deals.</span>
+            </h2>
+            <p class="text-cream/80 text-sm sm:text-base max-w-md">
+              Treat yourself to chef-crafted burgers, wood-fired pizzas, and aromatic biryanis with <strong>FLAT 30% OFF</strong> on your order.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button onclick="applyPromoCoupon('FOOD30')" class="inline-flex items-center gap-3 px-5 py-3 rounded-full border-2 border-dashed border-gold text-gold hover:bg-gold hover:text-forest transition text-sm font-semibold">
+                <span>COUPON: <strong class="tracking-wider">FOOD30</strong></span>
+                <i class="fa-regular fa-copy"></i>
+              </button>
+              <a href="#explore" class="px-7 py-3 rounded-full bg-tomato text-white text-sm font-semibold hover:bg-tomato-dark transition shadow-lg">
+                Order Now
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 h-72 sm:h-80 lg:h-full">
+            <img
+              src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=85"
+              alt="Delicious burger and fries promotion"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXPLORE FOOD / MENU + FILTERS (20 Unique Dishes)
+    ========================================================== -->
+    <section id="explore" class="py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold mb-1">Our Menu</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">Explore Signature Dishes</h2>
+          </div>
+          <span id="dishCountLabel" class="text-xs font-medium text-muted">Showing 20 dishes</span>
+        </div>
+
+        <!-- Collection Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-5" id="sectionTabs">
+          <button data-section="All" onclick="setSectionFilter('All')" class="section-tab px-4 py-2 rounded-full text-xs font-semibold bg-forest text-cream transition">All Dishes</button>
+          <button data-section="Popular Dishes" onclick="setSectionFilter('Popular Dishes')" class="section-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-forest/15 text-forest hover:border-forest transition">Popular Dishes</button>
+          <button data-section="Best Sellers" onclick="setSectionFilter('Best Sellers')" class="section-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-forest/15 text-forest hover:border-forest transition">Best Sellers</button>
+          <button data-section="Today's Special" onclick="setSectionFilter(&quot;Today's Special&quot;)" class="section-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-forest/15 text-forest hover:border-forest transition">Today's Special</button>
+          <button data-section="Recommended Food" onclick="setSectionFilter('Recommended Food')" class="section-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-forest/15 text-forest hover:border-forest transition">Recommended Food</button>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-forest/10 mb-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <input id="foodSearchInput" type="text" oninput="renderFoods()" placeholder="Search dish..." class="col-span-2 md:col-span-1 px-4 py-2 rounded-xl bg-cream border border-forest/10 text-xs focus:outline-none focus:border-forest" />
+
+          <select id="filterCategory" onchange="renderFoods()" class="px-3 py-2 rounded-xl bg-cream border border-forest/10 text-xs focus:outline-none focus:border-forest">
+            <option value="All">All Categories</option>
+          </select>
+
+          <select id="filterRestaurant" onchange="renderFoods()" class="px-3 py-2 rounded-xl bg-cream border border-forest/10 text-xs focus:outline-none focus:border-forest">
+            <option value="All">All Restaurants</option>
+          </select>
+
+          <select id="filterDiet" onchange="renderFoods()" class="px-3 py-2 rounded-xl bg-cream border border-forest/10 text-xs focus:outline-none focus:border-forest">
+            <option value="All">Veg &amp; Non-Veg</option>
+            <option value="Veg">Veg Only</option>
+            <option value="Non-Veg">Non-Veg Only</option>
+          </select>
+
+          <select id="sortFood" onchange="renderFoods()" class="px-3 py-2 rounded-xl bg-cream border border-forest/10 text-xs focus:outline-none focus:border-forest">
+            <option value="popular">Sort: Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+
+          <button onclick="clearAllFilters()" class="px-4 py-2 rounded-xl bg-beige text-forest text-xs font-semibold hover:bg-forest hover:text-cream transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Clear
+          </button>
+        </div>
+
+        <!-- Food Grid: 2 col mobile, 3 col tablet, 4 col desktop -->
+        <div id="foodGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- 20 Food Cards Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyFoodState" class="hidden text-center py-16 bg-white rounded-3xl border border-forest/10">
+          <i class="fa-solid fa-utensils text-3xl text-muted/50 mb-3"></i>
+          <h3 class="font-serif text-xl font-bold text-forest">No matching dishes found</h3>
+          <p class="text-xs text-muted mt-1 mb-4">Try clearing your filters or searching another dish.</p>
+          <button onclick="clearAllFilters()" class="px-6 py-2.5 rounded-full bg-forest text-cream text-xs font-semibold">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ORDER TRACKING DEMO (5 Stages Timeline)
+    ========================================================== -->
+    <section id="tracking" class="py-16 bg-beige/70 border-y border-forest/5 reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold">Live Preview (Frontend Demo)</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1">Track Your Order</h2>
+          <p class="text-xs sm:text-sm text-muted mt-2">Simulated order tracking timeline. Order ID: <strong id="trackOrderId" class="text-forest">#FDR-802419</strong></p>
+        </div>
+
+        <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-sm border border-forest/10">
+          <div class="relative flex flex-col sm:flex-row justify-between gap-6 sm:gap-2" id="trackingTimeline">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="mt-8 pt-6 border-t border-forest/10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-muted">Current Stage</p>
+              <p id="currentTrackLabel" class="font-serif text-lg font-bold text-forest">Order Placed</p>
+            </div>
+            <button onclick="advanceTrackingStage()" class="px-5 py-2.5 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition">
+              Simulate Next Stage <i class="fa-solid fa-forward ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHECKOUT SECTION (Inside Same HTML Page)
+    ========================================================== -->
+    <section id="checkout" class="py-16 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold mb-1">Almost There</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">Checkout &amp; Delivery</h2>
+          <p class="text-xs text-muted mt-1">Demo checkout only — no real payments are processed.</p>
+        </div>
+
+        <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)" class="grid lg:grid-cols-12 gap-8" novalidate>
+          <!-- Left Form -->
+          <div class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-8 shadow-sm border border-forest/10 space-y-6">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-forest mb-4">1. Customer Details</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-charcoal mb-1">Full Name *</label>
+                  <input id="chkName" type="text" required placeholder="e.g. Aarav Patel" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-charcoal mb-1">Mobile Number *</label>
+                  <input id="chkPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit number" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-charcoal mb-1">Email Address *</label>
+                  <input id="chkEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-forest/10">
+              <h3 class="font-serif text-xl font-bold text-forest mb-4">2. Delivery Address</h3>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-3">
+                  <label class="block text-xs font-medium text-charcoal mb-1">Street / Area / Flat No. *</label>
+                  <input id="chkAddress" type="text" required placeholder="House 14, Sector 11" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-charcoal mb-1">City *</label>
+                  <input id="chkCity" type="text" required value="Gandhinagar" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-charcoal mb-1">State *</label>
+                  <input id="chkState" type="text" required value="Gujarat" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-charcoal mb-1">PIN Code *</label>
+                  <input id="chkPin" type="text" required pattern="[0-9]{6}" value="382011" placeholder="6-digit PIN" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-xs font-medium text-charcoal mb-1">Delivery Instructions (Optional)</label>
+                  <textarea id="chkNote" rows="2" placeholder="Ring the bell twice, leave at the gate..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-forest"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-forest/10">
+              <h3 class="font-serif text-xl font-bold text-forest mb-4">3. Payment Method (Demo)</h3>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer flex items-center gap-2.5 p-3.5 rounded-xl border border-forest/15 bg-cream hover:border-forest transition text-xs font-semibold">
+                  <input type="radio" name="payMethod" value="Cash on Delivery" checked class="accent-forest" />
+                  <i class="fa-solid fa-money-bill-wave text-forest"></i> Cash on Delivery
+                </label>
+                <label class="cursor-pointer flex items-center gap-2.5 p-3.5 rounded-xl border border-forest/15 bg-cream hover:border-forest transition text-xs font-semibold">
+                  <input type="radio" name="payMethod" value="UPI (Demo)" class="accent-forest" />
+                  <i class="fa-solid fa-mobile-screen-button text-tomato"></i> UPI
+                </label>
+                <label class="cursor-pointer flex items-center gap-2.5 p-3.5 rounded-xl border border-forest/15 bg-cream hover:border-forest transition text-xs font-semibold">
+                  <input type="radio" name="payMethod" value="Card (Demo)" class="accent-forest" />
+                  <i class="fa-regular fa-credit-card text-forest"></i> Card
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Order Summary -->
+          <div class="lg:col-span-5">
+            <div class="bg-forest text-cream rounded-[2rem] p-6 sm:p-8 shadow-xl sticky top-24">
+              <h3 class="font-serif text-2xl font-bold mb-5">Order Summary</h3>
+              <div id="checkoutSummaryItems" class="space-y-3 text-sm max-h-56 overflow-y-auto pr-1 mb-5">
+                <p class="text-cream/60 text-xs">Your cart is empty. Add items from the menu above.</p>
+              </div>
+
+              <div class="space-y-2.5 pt-4 border-t border-cream/15 text-sm">
+                <div class="flex justify-between text-cream/80"><span>Subtotal</span><span id="chkSubtotal">₹0</span></div>
+                <div class="flex justify-between text-cream/80"><span>Delivery Charge</span><span id="chkDelivery">₹0</span></div>
+                <div class="flex justify-between text-cream/80"><span>Taxes (5% GST)</span><span id="chkTax">₹0</span></div>
+                <div class="flex justify-between text-gold"><span>Discount</span><span id="chkDiscount">-₹0</span></div>
+                <div class="flex justify-between text-lg font-bold pt-3 border-t border-cream/15">
+                  <span>Grand Total</span>
+                  <span id="chkTotal" class="text-gold">₹0</span>
+                </div>
+              </div>
+
+              <button type="submit" class="mt-6 w-full py-3.5 rounded-full bg-tomato text-white text-sm font-semibold hover:bg-tomato-dark transition shadow-lg">
+                Place Demo Order
+              </button>
+              <p class="text-[11px] text-cream/60 text-center mt-3">Simulated frontend checkout. No money will be charged.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT & CHEF STORY
+    ========================================================== -->
+    <section id="about" class="py-16 bg-beige/60 border-t border-forest/5 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=700&q=80" alt="Head chef plating gourmet dish" class="rounded-[2rem] h-72 sm:h-80 w-full object-cover shadow-md mt-6" />
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Warm artisan restaurant dining room" class="rounded-[2rem] h-72 sm:h-80 w-full object-cover shadow-md" />
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold">Our Story</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">Crafted With Passion, Served With Warmth.</h2>
+            <p class="text-muted text-sm leading-relaxed">
+              FOODORA brings together local chefs, family-run kitchens, and passionate food lovers on one curated table. Every dish is freshly prepared to order using honest spices, farm-fresh produce, and eco-conscious packaging.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-3">
+              <div class="bg-white rounded-2xl p-4 text-center border border-forest/5 shadow-sm">
+                <span class="font-serif text-2xl font-bold text-forest block">100%</span>
+                <span class="text-[11px] text-muted">Freshly Made</span>
+              </div>
+              <div class="bg-white rounded-2xl p-4 text-center border border-forest/5 shadow-sm">
+                <span class="font-serif text-2xl font-bold text-tomato block">8+</span>
+                <span class="text-[11px] text-muted">Top Kitchens</span>
+              </div>
+              <div class="bg-white rounded-2xl p-4 text-center border border-forest/5 shadow-sm">
+                <span class="font-serif text-2xl font-bold text-forest block">20+</span>
+                <span class="text-[11px] text-muted">Signature Dishes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TESTIMONIALS SLIDER
+    ========================================================== -->
+    <section class="py-16 reveal">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-tomato font-semibold mb-1">Diner Love</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-10">What Our Guests Say</h2>
+
+        <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 shadow-sm border border-forest/10 relative">
+          <i class="fa-solid fa-quote-left text-4xl text-gold/40 mb-4"></i>
+          <p id="reviewText" class="font-serif text-xl sm:text-2xl text-charcoal leading-relaxed mb-6">
+            "The Margherita pizza and royal biryani arrived steaming hot in 25 minutes. Truly feels like fine dining at home!"
+          </p>
+          <div id="reviewStars" class="text-gold text-sm mb-4">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <img id="reviewAvatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Reviewer" class="w-12 h-12 rounded-full object-cover border-2 border-beige" />
+            <div class="text-left">
+              <p id="reviewName" class="text-sm font-bold text-forest">Riya Desai</p>
+              <p id="reviewRole" class="text-xs text-muted">Verified Diner, Gandhinagar</p>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-3 mt-8">
+            <button onclick="prevReview()" class="w-10 h-10 rounded-full border border-forest/20 text-forest hover:bg-forest hover:text-cream transition" aria-label="Previous review">
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+            </button>
+            <button onclick="nextReview()" class="w-10 h-10 rounded-full border border-forest/20 text-forest hover:bg-forest hover:text-cream transition" aria-label="Next review">
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOREST GREEN FOOTER
+  ========================================================== -->
+  <footer class="bg-forest text-cream pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/15">
+        <div class="space-y-4">
+          <a href="#home" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-gold text-forest flex items-center justify-center"><i class="fa-solid fa-utensils text-sm"></i></span>
+            <span class="font-serif text-2xl font-bold tracking-wide">FOODORA</span>
+          </a>
+          <p class="text-xs text-cream/70 leading-relaxed">Good Food. Great Moments. Curated dishes prepared fresh and delivered warm across your neighbourhood.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-tomato flex items-center justify-center transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-tomato flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-tomato flex items-center justify-center transition"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-4 text-gold">Explore</h4>
+          <ul class="space-y-2.5 text-xs text-cream/75">
+            <li><a href="#about" class="hover:text-gold transition">About Us</a></li>
+            <li><a href="#restaurants" class="hover:text-gold transition">Restaurants</a></li>
+            <li><a href="#explore" class="hover:text-gold transition">Full Menu</a></li>
+            <li><a href="#offers" class="hover:text-gold transition">Offers &amp; Coupons</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-4 text-gold">Support</h4>
+          <ul class="space-y-2.5 text-xs text-cream/75">
+            <li><a href="#tracking" class="hover:text-gold transition">Track Order</a></li>
+            <li><a href="#" class="hover:text-gold transition">Help &amp; Support</a></li>
+            <li><a href="#" class="hover:text-gold transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-gold transition">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-4 text-gold">Newsletter</h4>
+          <p class="text-xs text-cream/75 mb-3">Get secret chef specials and discount codes straight to your inbox.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2">
+            <input id="newsletterEmail" type="email" required placeholder="Your email" class="flex-1 px-4 py-2.5 rounded-full bg-cream/10 border border-cream/20 text-xs text-cream placeholder:text-cream/50 focus:outline-none focus:border-gold" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-tomato text-white text-xs font-semibold hover:bg-tomato-dark transition">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cream/60">
+        <p>© 2026 FOODORA. All rights reserved.</p>
+        <p>Frontend demo application • No real payments processed</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CART DRAWER (Offcanvas)
+  ========================================================== -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50">
+    <div onclick="closeCartDrawer()" class="absolute inset-0 bg-charcoal/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-forest/10 flex items-center justify-between bg-white">
+        <h3 class="font-serif text-xl font-bold text-forest">Your Basket <span id="drawerCartCount" class="text-tomato text-sm font-sans">(0)</span></h3>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full hover:bg-beige flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div id="cartFooter" class="hidden p-5 bg-white border-t border-forest/10 space-y-3">
+        <div class="flex gap-2">
+          <input id="couponInput" type="text" placeholder="Coupon code (FOOD30)" class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-forest/15 text-xs uppercase focus:outline-none focus:border-forest" />
+          <button onclick="applyCouponInput()" class="px-4 py-2 rounded-xl bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition">Apply</button>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-muted"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+          <div class="flex justify-between text-muted"><span>Delivery</span><span id="cartDelivery">₹0</span></div>
+          <div class="flex justify-between text-muted"><span>GST (5%)</span><span id="cartTax">₹0</span></div>
+          <div class="flex justify-between text-tomato font-medium"><span>Discount</span><span id="cartDiscount">-₹0</span></div>
+          <div class="flex justify-between text-base font-bold text-forest pt-2 border-t border-forest/10"><span>Total</span><span id="cartTotal">₹0</span></div>
+        </div>
+        <a href="#checkout" onclick="closeCartDrawer()" class="block text-center w-full py-3 rounded-full bg-tomato text-white text-sm font-semibold hover:bg-tomato-dark transition shadow-md">
+          Proceed to Checkout
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WISHLIST DRAWER
+  ========================================================== -->
+  <div id="wishlistDrawer" class="hidden fixed inset-0 z-50">
+    <div onclick="closeWishlistDrawer()" class="absolute inset-0 bg-charcoal/50"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-cream shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-forest/10 flex items-center justify-between bg-white">
+        <h3 class="font-serif text-xl font-bold text-forest">Saved Dishes</h3>
+        <button onclick="closeWishlistDrawer()" class="w-9 h-9 rounded-full hover:bg-beige flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="wishlistItemsList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOOD DETAILS MODAL
+  ========================================================== -->
+  <div id="foodModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeFoodModal()" class="absolute inset-0 bg-charcoal/60 backdrop-blur-xs"></div>
+    <div class="modal-panel relative w-full max-w-2xl bg-cream rounded-[2rem] overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeFoodModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-charcoal shadow flex items-center justify-center hover:bg-tomato hover:text-white transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="grid md:grid-cols-2">
+        <div class="h-64 md:h-auto bg-beige">
+          <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="modalDiet" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <span id="modalRating" class="text-xs font-bold text-forest"><i class="fa-solid fa-star text-gold mr-1"></i></span>
+          </div>
+          <div>
+            <p id="modalRest" class="text-[11px] uppercase tracking-wider text-tomato font-semibold"></p>
+            <h3 id="modalTitle" class="font-serif text-2xl font-bold text-forest"></h3>
+          </div>
+          <p id="modalDesc" class="text-xs text-muted leading-relaxed"></p>
+          <p class="text-[11px] text-charcoal"><strong>Ingredients:</strong> <span id="modalIngredients" class="text-muted"></span></p>
+
+          <div>
+            <p class="text-xs font-semibold text-forest mb-2">Customize</p>
+            <label class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-white border border-forest/10 cursor-pointer">
+              <span><input id="modalExtraCheese" type="checkbox" onchange="updateModalPrice()" class="accent-forest mr-2" /> Extra Cheese / Dip</span>
+              <span class="font-semibold text-forest">+₹40</span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div class="inline-flex items-center rounded-full bg-white border border-forest/15">
+              <button onclick="changeModalQty(-1)" class="w-9 h-9 text-forest font-bold">-</button>
+              <span id="modalQty" class="w-8 text-center text-sm font-semibold">1</span>
+              <button onclick="changeModalQty(1)" class="w-9 h-9 text-forest font-bold">+</button>
+            </div>
+            <button onclick="addModalFoodToCart()" class="px-6 py-2.5 rounded-full bg-tomato text-white text-xs font-semibold hover:bg-tomato-dark transition shadow-md">
+              Add • <span id="modalTotal">₹0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       QUICK SEARCH MODAL
+  ========================================================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-4">
+    <div onclick="closeSearchModal()" class="absolute inset-0 bg-charcoal/55"></div>
+    <div class="modal-panel relative w-full max-w-lg bg-white rounded-3xl p-5 shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-forest/10 pb-3">
+        <i class="fa-solid fa-magnifying-glass text-forest"></i>
+        <input id="globalSearchInput" type="text" oninput="runGlobalSearch(this.value)" placeholder="Search pizza, biryani, burger..." class="flex-1 text-sm focus:outline-none" />
+        <button onclick="closeSearchModal()" class="text-muted hover:text-charcoal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="globalSearchResults" class="max-h-72 overflow-y-auto pt-3 space-y-2 text-xs text-muted">
+        Type to find your favourite dish...
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DEMO LOGIN MODAL
+  ========================================================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeLoginModal()" class="absolute inset-0 bg-charcoal/55"></div>
+    <div class="modal-panel relative w-full max-w-sm bg-cream rounded-3xl p-7 shadow-2xl">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-muted hover:text-charcoal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="font-serif text-2xl font-bold text-forest mb-1">Welcome Back</h3>
+      <p class="text-xs text-muted mb-5">Frontend demo login (saved locally).</p>
+      <form onsubmit="handleDemoLogin(event)" class="space-y-3">
+        <input id="loginNameInput" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+        <input id="loginEmailInput" type="email" required placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+        <button type="submit" class="w-full py-3 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-light transition">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] space-y-2"></div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT
+  ========================================================== -->
+  <script>
+    /* ---------- Data: 10 Unique Categories ---------- */
+    const CATEGORIES = [
+      { name: 'Pizza', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Burger', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Biryani', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Chinese', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Pasta', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=80' },
+      { name: 'South Indian', img: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Desserts', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Cakes', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Drinks', img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Healthy Food', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80' }
+    ];
+
+    /* ---------- Data: 8 Unique Restaurants ---------- */
+    const RESTAURANTS = [
+      { id: 'The Burger Foundry', cuisine: 'Gourmet Burgers, Fries', rating: 4.8, time: '22 mins', fee: 'Free', img: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Napoli Woodfire', cuisine: 'Artisan Pizza, Pasta', rating: 4.7, time: '28 mins', fee: '₹29', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Saffron Courtyard', cuisine: 'Biryani, North Indian', rating: 4.9, time: '32 mins', fee: 'Free', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Bamboo Wok House', cuisine: 'Chinese, Asian Bowls', rating: 4.6, time: '25 mins', fee: '₹19', img: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Dakshin Spice', cuisine: 'South Indian, Dosas', rating: 4.7, time: '20 mins', fee: 'Free', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Velvet Patisserie', cuisine: 'Cakes, Pastries', rating: 4.9, time: '30 mins', fee: '₹35', img: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Citrus & Roast', cuisine: 'Coffee, Fresh Juices', rating: 4.6, time: '18 mins', fee: 'Free', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80' },
+      { id: 'Green Bowl Studio', cuisine: 'Healthy Salads, Wraps', rating: 4.8, time: '24 mins', fee: '₹20', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    /* ---------- Data: 20 Unique Food Products ---------- */
+    const FOODS = [
+      { id: 1, name: 'Classic Cheese Burger', category: 'Burger', restaurant: 'The Burger Foundry', price: 189, rating: 4.7, veg: false, section: 'Popular Dishes', pop: 98, desc: 'Juicy grilled patty with melted cheddar, crisp lettuce, and smoky house sauce.', ingredients: 'Brioche bun, cheddar, grilled patty, lettuce, tomato, garlic mayo', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, name: 'Double Patty Smash Burger', category: 'Burger', restaurant: 'The Burger Foundry', price: 259, rating: 4.8, veg: false, section: 'Best Sellers', pop: 96, desc: 'Double seared patties layered with American cheese and caramelized onions.', ingredients: 'Toasted bun, double patty, onions, pickles, chipotle mayo', img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, name: 'Margherita Pizza', category: 'Pizza', restaurant: 'Napoli Woodfire', price: 249, rating: 4.8, veg: true, section: 'Best Sellers', pop: 99, desc: 'Classic stone-baked crust topped with fresh mozzarella and aromatic basil.', ingredients: 'Sourdough base, San Marzano tomato sauce, mozzarella, basil', img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80' },
+      { id: 4, name: 'Farmhouse Supreme Pizza', category: 'Pizza', restaurant: 'Napoli Woodfire', price: 329, rating: 4.7, veg: true, section: 'Popular Dishes', pop: 93, desc: 'Loaded with crisp bell peppers, olives, sweet corn, and golden cheese.', ingredients: 'Bell peppers, black olives, sweet corn, onion, mozzarella', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80' },
+      { id: 5, name: 'Royal Chicken Biryani', category: 'Biryani', restaurant: 'Saffron Courtyard', price: 299, rating: 4.9, veg: false, section: 'Best Sellers', pop: 99, desc: 'Slow-cooked saffron basmati rice layered with tender spiced chicken.', ingredients: 'Basmati rice, saffron, chicken, mint, fried onions, raita', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+      { id: 6, name: 'Subz Nizami Veg Biryani', category: 'Biryani', restaurant: 'Saffron Courtyard', price: 239, rating: 4.6, veg: true, section: 'Recommended Food', pop: 89, desc: 'Fragrant vegetable dum biryani paired with cooling mint raita.', ingredients: 'Basmati rice, paneer, carrots, beans, whole spices', img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80' },
+      { id: 7, name: 'Creamy Alfredo Pasta', category: 'Pasta', restaurant: 'Napoli Woodfire', price: 269, rating: 4.7, veg: true, section: "Today's Special", pop: 91, desc: 'Silky parmesan garlic cream sauce tossed with penne and herbs.', ingredients: 'Penne, heavy cream, parmesan, garlic, parsley', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80' },
+      { id: 8, name: 'Spicy Arrabbiata Pasta', category: 'Pasta', restaurant: 'Napoli Woodfire', price: 249, rating: 4.5, veg: true, section: 'Recommended Food', pop: 84, desc: 'Tangy roasted tomato sauce infused with chilli flakes and basil.', ingredients: 'Spaghetti, tomatoes, garlic, olive oil, chilli flakes', img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=600&q=80' },
+      { id: 9, name: 'Peri-Peri French Fries', category: 'Healthy Food', restaurant: 'The Burger Foundry', price: 129, rating: 4.5, veg: true, section: 'Popular Dishes', pop: 87, desc: 'Crisp golden potato fries dusted with tangy peri-peri spice.', ingredients: 'Potatoes, peri-peri blend, sea salt, dipping sauce', img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80' },
+      { id: 10, name: 'Chargrilled Paneer Tikka', category: 'Healthy Food', restaurant: 'Saffron Courtyard', price: 279, rating: 4.8, veg: true, section: "Today's Special", pop: 94, desc: 'Tandoor-roasted cottage cheese cubes marinated in yogurt and spices.', ingredients: 'Paneer, hung curd, capsicum, onion, tandoori spices', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80' },
+      { id: 11, name: 'Crispy Masala Dosa', category: 'South Indian', restaurant: 'Dakshin Spice', price: 159, rating: 4.8, veg: true, section: 'Best Sellers', pop: 95, desc: 'Golden fermented crepe filled with spiced potato masala and chutney.', ingredients: 'Rice-lentil batter, potato masala, coconut chutney, sambar', img: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=600&q=80' },
+      { id: 12, name: 'Garden Club Sandwich', category: 'Healthy Food', restaurant: 'Green Bowl Studio', price: 169, rating: 4.5, veg: true, section: 'Recommended Food', pop: 82, desc: 'Toasted multigrain layers with fresh veggies, cheese, and mint spread.', ingredients: 'Multigrain bread, cucumber, tomato, cheddar, mint chutney', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80' },
+      { id: 13, name: 'Belgian Chocolate Cake', category: 'Cakes', restaurant: 'Velvet Patisserie', price: 549, rating: 4.9, veg: true, section: "Today's Special", pop: 94, desc: 'Rich dark cocoa sponge layered with silky chocolate ganache.', ingredients: 'Belgian dark chocolate, cocoa sponge, whipped cream', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80' },
+      { id: 14, name: 'Red Velvet Cream Cake', category: 'Cakes', restaurant: 'Velvet Patisserie', price: 189, rating: 4.8, veg: true, section: 'Popular Dishes', pop: 90, desc: 'Classic velvet slice topped with smooth cream cheese frosting.', ingredients: 'Red velvet crumb, cream cheese, vanilla extract', img: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80' },
+      { id: 15, name: 'Warm Fudge Brownie', category: 'Desserts', restaurant: 'Velvet Patisserie', price: 149, rating: 4.7, veg: true, section: 'Recommended Food', pop: 88, desc: 'Gooey dark chocolate brownie with a delicate crackle top.', ingredients: 'Dark chocolate, butter, cocoa powder, walnuts', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80' },
+      { id: 16, name: 'Strawberry Milkshake', category: 'Drinks', restaurant: 'Citrus & Roast', price: 139, rating: 4.6, veg: true, section: 'Popular Dishes', pop: 85, desc: 'Thick chilled shake blended with ripe strawberries and cream.', ingredients: 'Fresh strawberries, whole milk, vanilla gelato', img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80' },
+      { id: 17, name: 'Cold Brew Iced Coffee', category: 'Drinks', restaurant: 'Citrus & Roast', price: 149, rating: 4.7, veg: true, section: 'Best Sellers', pop: 91, desc: 'Slow-steeped Arabica brew over ice with silky cold milk.', ingredients: 'Arabica coffee, cold milk, ice, light caramel note', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80' },
+      { id: 18, name: 'Fresh Orange Juice', category: 'Drinks', restaurant: 'Citrus & Roast', price: 119, rating: 4.6, veg: true, section: 'Recommended Food', pop: 83, desc: 'Cold-pressed sweet oranges with zero added sugar.', ingredients: '100% fresh Valencia oranges, mint sprig', img: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=600&q=80' },
+      { id: 19, name: 'Steamed Veg Momos', category: 'Chinese', restaurant: 'Bamboo Wok House', price: 139, rating: 4.6, veg: true, section: 'Popular Dishes', pop: 89, desc: 'Delicate dumplings packed with seasoned veggies and spicy chutney.', ingredients: 'Flour wrapper, cabbage, carrot, garlic, ginger, red chutney', img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=600&q=80' },
+      { id: 20, name: 'Crispy Spring Rolls', category: 'Chinese', restaurant: 'Bamboo Wok House', price: 159, rating: 4.5, veg: true, section: "Today's Special", pop: 84, desc: 'Crunchy golden rolls filled with stir-fried noodles and vegetables.', ingredients: 'Spring roll sheet, shredded veggies, soy sauce, sweet chilli dip', img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const REVIEWS = [
+      { text: '"The Margherita pizza and royal biryani arrived steaming hot in 25 minutes. Truly feels like fine dining at home!"', name: 'Riya Desai', role: 'Verified Diner, Gandhinagar', img: 'https://randomuser.me/api/portraits/women/65.jpg' },
+      { text: '"Love the calm design and fresh quality. Every dish from Dakshin Spice and Velvet Patisserie tastes genuinely homemade."', name: 'Karan Mehta', role: 'Verified Diner, Ahmedabad', img: 'https://randomuser.me/api/portraits/men/46.jpg' },
+      { text: '"FOOD30 coupon worked seamlessly and the Smash Burger was hands-down the best I have ordered this year."', name: 'Neha Joshi', role: 'Verified Diner, Surat', img: 'https://randomuser.me/api/portraits/women/29.jpg' }
+    ];
+
+    const TRACKING_STAGES = [
+      { label: 'Order Placed', icon: 'fa-receipt' },
+      { label: 'Confirmed', icon: 'fa-circle-check' },
+      { label: 'Preparing', icon: 'fa-fire-burner' },
+      { label: 'Out for Delivery', icon: 'fa-motorcycle' },
+      { label: 'Delivered', icon: 'fa-house-chimney' }
+    ];
+
+    /* ---------- State (LocalStorage) ---------- */
+    let cart = JSON.parse(localStorage.getItem('foodora_cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('foodora_wish')) || [];
+    let demoUser = JSON.parse(localStorage.getItem('foodora_user')) || null;
+    let activeCategory = 'All';
+    let activeSection = 'All';
+    let activeCoupon = localStorage.getItem('foodora_coupon') || '';
+    let trackStage = 0;
+    let reviewIdx = 0;
+    let currentModalFood = null;
+    let modalQty = 1;
+
+    const formatINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+    function saveState() {
+      localStorage.setItem('foodora_cart', JSON.stringify(cart));
+      localStorage.setItem('foodora_wish', JSON.stringify(wishlist));
+      localStorage.setItem('foodora_coupon', activeCoupon);
+      if (demoUser) localStorage.setItem('foodora_user', JSON.stringify(demoUser));
+    }
+
+    function showToast(msg, type = 'forest') {
+      const colors = { forest: 'bg-forest text-cream', tomato: 'bg-tomato text-white', gold: 'bg-gold text-forest' };
+      const el = document.createElement('div');
+      el.className = `toast-enter flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold ${colors[type] || colors.forest}`;
+      el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${msg}</span>`;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2300);
+    }
+
+    /* ---------- Render Categories ---------- */
+    function renderCategories() {
+      const strip = document.getElementById('categoriesStrip');
+      strip.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.name;
+        return `
+          <button onclick="selectCategory('${cat.name}')" class="flex-none w-[82px] sm:w-[100px] text-center group focus:outline-none">
+            <div class="w-[70px] h-[70px] sm:w-[88px] sm:h-[88px] mx-auto mb-2 rounded-full overflow-hidden border-2 ${isActive ? 'border-tomato ring-2 ring-tomato/30' : 'border-white'} shadow-sm bg-white transition-all duration-300 group-hover:border-tomato">
+              <img src="${cat.img}" alt="${cat.name}" loading="lazy" class="w-full h-full object-cover img-zoom" />
+            </div>
+            <span class="block text-[11px] sm:text-xs font-semibold ${isActive ? 'text-tomato' : 'text-forest'} whitespace-nowrap truncate">${cat.name}</span>
+          </button>`;
+      }).join('');
+
+      // Populate select dropdowns once
+      const catSel = document.getElementById('filterCategory');
+      if (catSel.options.length === 1) {
+        CATEGORIES.forEach(c => catSel.add(new Option(c.name, c.name)));
+      }
+      const restSel = document.getElementById('filterRestaurant');
+      if (restSel.options.length === 1) {
+        RESTAURANTS.forEach(r => restSel.add(new Option(r.id, r.id)));
+      }
+    }
+
+    function selectCategory(catName) {
+      activeCategory = activeCategory === catName ? 'All' : catName;
+      document.getElementById('filterCategory').value = activeCategory;
+      renderCategories();
+      renderFoods();
+      document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---------- Render Restaurants ---------- */
+    function renderRestaurants() {
+      const q = document.getElementById('restaurantSearch').value.trim().toLowerCase();
+      const filtered = RESTAURANTS.filter(r =>
+        r.id.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q)
+      );
+      document.getElementById('restaurantsGrid').innerHTML = filtered.map(r => `
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-forest/5 hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-beige">
+            <img src="${r.img}" alt="${r.id}" loading="lazy" class="w-full h-full object-cover img-zoom" />
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-forest text-[11px] font-bold shadow-sm">
+              <i class="fa-solid fa-star text-gold mr-1"></i>${r.rating}
+            </span>
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <h3 class="font-serif text-lg font-bold text-forest leading-snug">${r.id}</h3>
+            <p class="text-[11px] text-muted mb-3">${r.cuisine}</p>
+            <div class="mt-auto pt-3 border-t border-forest/10 flex items-center justify-between text-[11px] text-charcoal">
+              <span><i class="fa-regular fa-clock text-tomato mr-1"></i>${r.time}</span>
+              <span>Delivery: <strong class="text-forest">${r.fee}</strong></span>
+            </div>
+            <button onclick="filterByRestaurant('${r.id}')" class="mt-3 w-full py-2 rounded-full border border-forest/20 text-forest text-xs font-semibold hover:bg-forest hover:text-cream transition">
+              View Menu
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterByRestaurant(restName) {
+      document.getElementById('filterRestaurant').value = restName;
+      activeCategory = 'All';
+      activeSection = 'All';
+      updateSectionTabUI();
+      renderCategories();
+      renderFoods();
+      document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Showing menu from ${restName}`);
+    }
+
+    /* ---------- Render Foods & Filters ---------- */
+    function setSectionFilter(sec) {
+      activeSection = sec;
+      updateSectionTabUI();
+      renderFoods();
+    }
+
+    function updateSectionTabUI() {
+      document.querySelectorAll('.section-tab').forEach(btn => {
+        const active = btn.dataset.section === activeSection;
+        btn.className = active
+          ? 'section-tab px-4 py-2 rounded-full text-xs font-semibold bg-forest text-cream transition'
+          : 'section-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-forest/15 text-forest hover:border-forest transition';
+      });
+    }
+
+    function renderFoods() {
+      const search = document.getElementById('foodSearchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('filterCategory').value;
+      const rest = document.getElementById('filterRestaurant').value;
+      const diet = document.getElementById('filterDiet').value;
+      const sort = document.getElementById('sortFood').value;
+
+      activeCategory = cat;
+
+      let list = FOODS.filter(f => {
+        const matchSec = activeSection === 'All' || f.section === activeSection;
+        const matchCat = cat === 'All' || f.category === cat;
+        const matchRest = rest === 'All' || f.restaurant === rest;
+        const matchDiet = diet === 'All' || (diet === 'Veg' ? f.veg : !f.veg);
+        const matchSearch = !search || f.name.toLowerCase().includes(search) || f.category.toLowerCase().includes(search) || f.restaurant.toLowerCase().includes(search);
+        return matchSec && matchCat && matchRest && matchDiet && matchSearch;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else list.sort((a, b) => b.pop - a.pop);
+
+      document.getElementById('dishCountLabel').textContent = `Showing ${list.length} dish${list.length !== 1 ? 'es' : ''}`;
+      const grid = document.getElementById('foodGrid');
+      const empty = document.getElementById('emptyFoodState');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(f => {
+        const wished = wishlist.includes(f.id);
+        return `
+          <article class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-forest/5 hover:shadow-xl transition-all duration-300 flex flex-col">
+            <div onclick="openFoodModal(${f.id})" class="relative aspect-[4/3] overflow-hidden bg-beige cursor-pointer">
+              <img src="${f.img}" alt="${f.name}" loading="lazy" class="w-full h-full object-cover img-zoom" />
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/95 shadow-sm flex items-center gap-1 ${f.veg ? 'text-green-700' : 'text-red-600'}">
+                <i class="fa-solid fa-circle text-[6px]"></i> ${f.veg ? 'Veg' : 'Non-Veg'}
+              </span>
+              <button onclick="event.stopPropagation(); toggleWishlist(${f.id})" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 shadow-sm flex items-center justify-center ${wished ? 'text-tomato' : 'text-forest'} hover:scale-110 transition" title="Wishlist">
+                <i class="${wished ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+              </button>
+            </div>
+            <div class="p-3 sm:p-4 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="text-muted truncate pr-1">${f.restaurant}</span>
+                <span class="font-bold text-forest shrink-0"><i class="fa-solid fa-star text-gold mr-0.5"></i>${f.rating}</span>
+              </div>
+              <h3 onclick="openFoodModal(${f.id})" class="font-serif text-sm sm:text-base font-bold text-forest leading-snug cursor-pointer hover:text-tomato transition line-clamp-1">${f.name}</h3>
+              <p class="text-[11px] text-muted line-clamp-2 mt-1 mb-3">${f.desc}</p>
+              <div class="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-forest/10">
+                <span class="text-sm sm:text-base font-bold text-forest">${formatINR(f.price)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openFoodModal(${f.id})" class="hidden sm:flex w-8 h-8 rounded-full bg-cream text-forest hover:bg-forest hover:text-cream transition items-center justify-center" title="Quick View">
+                    <i class="fa-regular fa-eye text-xs"></i>
+                  </button>
+                  <button onclick="addToCart(${f.id}, 1, false)" class="px-3 py-1.5 rounded-full bg-forest text-cream text-[11px] font-semibold hover:bg-tomato transition">
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function clearAllFilters() {
+      document.getElementById('foodSearchInput').value = '';
+      document.getElementById('filterCategory').value = 'All';
+      document.getElementById('filterRestaurant').value = 'All';
+      document.getElementById('filterDiet').value = 'All';
+      document.getElementById('sortFood').value = 'popular';
+      activeCategory = 'All';
+      activeSection = 'All';
+      updateSectionTabUI();
+      renderCategories();
+      renderFoods();
+    }
+
+    /* ---------- Cart Logic ---------- */
+    function getTotals() {
+      const subtotal = cart.reduce((s, item) => s + item.price * item.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= 499 ? 0 : 40;
+      const tax = Math.round(subtotal * 0.05);
+      const discount = activeCoupon === 'FOOD30' ? Math.round(subtotal * 0.30) : 0;
+      const total = Math.max(0, subtotal + delivery + tax - discount);
+      return { subtotal, delivery, tax, discount, total };
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('headerCartCount').textContent = count;
+      document.getElementById('drawerCartCount').textContent = `(${count})`;
+
+      const list = document.getElementById('cartItemsList');
+      const footer = document.getElementById('cartFooter');
+
+      if (!cart.length) {
+        list.innerHTML = `<div class="text-center py-16 text-muted"><i class="fa-solid fa-basket-shopping text-4xl opacity-30 mb-3"></i><p class="text-sm font-medium text-forest">Your basket is empty</p><p class="text-xs mt-1">Explore our menu to add delicious food.</p></div>`;
+        footer.classList.add('hidden');
+      } else {
+        footer.classList.remove('hidden');
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 p-3 bg-white rounded-2xl border border-forest/5 shadow-xs">
+            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-serif text-sm font-bold text-forest truncate">${item.name}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-muted hover:text-tomato text-xs"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+              <p class="text-[11px] text-muted">${item.note || 'Regular'} • ${formatINR(item.price)}</p>
+              <div class="mt-2 flex items-center justify-between">
+                <div class="inline-flex items-center rounded-full bg-cream border border-forest/10">
+                  <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold">-</button>
+                  <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+                  <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold">+</button>
+                </div>
+                <span class="text-xs font-bold text-forest">${formatINR(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, delivery, tax, discount, total } = getTotals();
+      document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('cartDelivery').textContent = delivery === 0 ? 'Free' : formatINR(delivery);
+      document.getElementById('cartTax').textContent = formatINR(tax);
+      document.getElementById('cartDiscount').textContent = `-${formatINR(discount)}`;
+      document.getElementById('cartTotal').textContent = formatINR(total);
+      document.getElementById('couponInput').value = activeCoupon;
+
+      // Sync Checkout Summary
+      document.getElementById('chkSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('chkDelivery').textContent = delivery === 0 ? 'Free' : formatINR(delivery);
+      document.getElementById('chkTax').textContent = formatINR(tax);
+      document.getElementById('chkDiscount').textContent = `-${formatINR(discount)}`;
+      document.getElementById('chkTotal').textContent = formatINR(total);
+      document.getElementById('checkoutSummaryItems').innerHTML = cart.length
+        ? cart.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span class="font-semibold">${formatINR(i.price * i.qty)}</span></div>`).join('')
+        : '<p class="text-cream/60 text-xs">Your cart is empty. Add items from the menu above.</p>';
+    }
+
+    function addToCart(id, qty = 1, extraCheese = false) {
+      const f = FOODS.find(x => x.id === id);
+      if (!f) return;
+      const unitPrice = f.price + (extraCheese ? 40 : 0);
+      const note = extraCheese ? 'Extra Cheese' : 'Regular';
+      const existing = cart.find(i => i.id === id && i.note === note);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: f.id, name: f.name, img: f.img, price: unitPrice, qty, note });
+      saveState();
+      renderCart();
+      showToast(`${f.name} added to basket!`);
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function applyPromoCoupon(code) {
+      activeCoupon = code.toUpperCase();
+      saveState();
+      renderCart();
+      showToast(`Coupon ${activeCoupon} applied! 30% OFF`, 'gold');
+    }
+
+    function applyCouponInput() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code === 'FOOD30') {
+        applyPromoCoupon('FOOD30');
+      } else {
+        activeCoupon = '';
+        saveState();
+        renderCart();
+        showToast('Invalid coupon. Try FOOD30', 'tomato');
+      }
+    }
+
+    /* ---------- Wishlist ---------- */
+    function toggleWishlist(id) {
+      const idx = wishlist.indexOf(id);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('Removed from saved dishes');
+      } else {
+        wishlist.push(id);
+        showToast('Saved to wishlist!', 'tomato');
+      }
+      saveState();
+      renderWishlist();
+      renderFoods();
+    }
+
+    function renderWishlist() {
+      document.getElementById('headerWishCount').textContent = wishlist.length;
+      const container = document.getElementById('wishlistItemsList');
+      if (!wishlist.length) {
+        container.innerHTML = `<div class="text-center py-12 text-muted text-xs">No saved dishes yet.</div>`;
+        return;
+      }
+      container.innerHTML = wishlist.map(id => {
+        const f = FOODS.find(x => x.id === id);
+        if (!f) return '';
+        return `
+          <div class="flex gap-3 p-3 bg-white rounded-2xl border border-forest/5">
+            <img src="${f.img}" class="w-14 h-14 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-sm font-bold text-forest truncate">${f.name}</h4>
+              <p class="text-xs font-semibold text-tomato mb-1.5">${formatINR(f.price)}</p>
+              <div class="flex gap-2">
+                <button onclick="addToCart(${f.id},1,false)" class="px-3 py-1 rounded-full bg-forest text-cream text-[10px] font-semibold">Add to Cart</button>
+                <button onclick="toggleWishlist(${f.id})" class="px-3 py-1 rounded-full bg-beige text-charcoal text-[10px]">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---------- Food Modal ---------- */
+    function openFoodModal(id) {
+      const f = FOODS.find(x => x.id === id);
+      if (!f) return;
+      currentModalFood = f;
+      modalQty = 1;
+      document.getElementById('modalImg').src = f.img;
+      document.getElementById('modalRest').textContent = f.restaurant;
+      document.getElementById('modalTitle').textContent = f.name;
+      document.getElementById('modalDesc').textContent = f.desc;
+      document.getElementById('modalIngredients').textContent = f.ingredients;
+      document.getElementById('modalRating').innerHTML = `<i class="fa-solid fa-star text-gold mr-1"></i>${f.rating}`;
+      document.getElementById('modalDiet').className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${f.veg ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+      document.getElementById('modalDiet').textContent = f.veg ? '● Pure Veg' : '● Non-Veg';
+      document.getElementById('modalExtraCheese').checked = false;
+      document.getElementById('modalQty').textContent = '1';
+      updateModalPrice();
+      document.getElementById('foodModal').classList.remove('hidden');
+    }
+
+    function updateModalPrice() {
+      if (!currentModalFood) return;
+      const extra = document.getElementById('modalExtraCheese').checked ? 40 : 0;
+      document.getElementById('modalTotal').textContent = formatINR((currentModalFood.price + extra) * modalQty);
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modalQty').textContent = modalQty;
+      updateModalPrice();
+    }
+
+    function addModalFoodToCart() {
+      if (!currentModalFood) return;
+      const extra = document.getElementById('modalExtraCheese').checked;
+      addToCart(currentModalFood.id, modalQty, extra);
+      closeFoodModal();
+    }
+
+    function closeFoodModal() { document.getElementById('foodModal').classList.add('hidden'); }
+
+    /* ---------- Global Search Modal ---------- */
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('globalSearchInput').focus(), 100);
+    }
+    function closeSearchModal() { document.getElementById('searchModal').classList.add('hidden'); }
+    function runGlobalSearch(q) {
+      const val = q.trim().toLowerCase();
+      const box = document.getElementById('globalSearchResults');
+      if (!val) { box.innerHTML = 'Type to find your favourite dish...'; return; }
+      const hits = FOODS.filter(f => f.name.toLowerCase().includes(val) || f.category.toLowerCase().includes(val));
+      box.innerHTML = hits.length
+        ? hits.map(f => `
+          <button onclick="closeSearchModal(); openFoodModal(${f.id})" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-cream text-left transition">
+            <img src="${f.img}" class="w-10 h-10 rounded-lg object-cover" />
+            <div class="flex-1"><p class="text-xs font-bold text-forest">${f.name}</p><p class="text-[11px] text-muted">${f.restaurant}</p></div>
+            <span class="text-xs font-bold text-tomato">${formatINR(f.price)}</span>
+          </button>`).join('')
+        : '<p class="text-center py-4">No dishes found.</p>';
+    }
+
+    /* ---------- Drawers, Mobile Menu & Login ---------- */
+    function openCartDrawer() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+    function closeCartDrawer() { document.getElementById('cartDrawer').classList.add('hidden'); }
+    function openWishlistDrawer() { document.getElementById('wishlistDrawer').classList.remove('hidden'); }
+    function closeWishlistDrawer() { document.getElementById('wishlistDrawer').classList.add('hidden'); }
+    function openLoginModal() { document.getElementById('loginModal').classList.remove('hidden'); }
+    function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      menu.classList.toggle('hidden');
+      icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars-staggered' : 'fa-solid fa-xmark';
+    }
+
+    function handleDemoLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('loginNameInput').value.trim();
+      const email = document.getElementById('loginEmailInput').value.trim();
+      demoUser = { name, email };
+      saveState();
+      document.getElementById('loginLabel').textContent = name.split(' ')[0];
+      closeLoginModal();
+      showToast(`Welcome back, ${name}!`);
+    }
+
+    /* ---------- Checkout & Tracking ---------- */
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      if (!cart.length) {
+        showToast('Add items to your cart first!', 'tomato');
+        return;
+      }
+      const form = e.target;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showToast('Please fill all required fields correctly.', 'tomato');
+        return;
+      }
+      const orderId = '#FDR-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('trackOrderId').textContent = orderId;
+      trackStage = 0;
+      renderTracking();
+      cart = [];
+      activeCoupon = '';
+      saveState();
+      renderCart();
+      form.reset();
+      document.getElementById('chkCity').value = 'Gandhinagar';
+      document.getElementById('chkState').value = 'Gujarat';
+      document.getElementById('chkPin').value = '382011';
+      showToast(`Demo order ${orderId} placed!`, 'gold');
+      document.getElementById('tracking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderTracking() {
+      const box = document.getElementById('trackingTimeline');
+      box.innerHTML = TRACKING_STAGES.map((st, idx) => {
+        const done = idx <= trackStage;
+        return `
+          <div class="flex sm:flex-col items-center gap-3 sm:gap-2 flex-1 relative z-10 text-left sm:text-center">
+            <span class="w-11 h-11 rounded-full flex items-center justify-center border-2 transition-all ${done ? 'bg-forest border-forest text-gold shadow-md' : 'bg-cream border-forest/20 text-muted'}">
+              <i class="fa-solid ${st.icon} text-sm"></i>
+            </span>
+            <span class="text-xs font-semibold ${done ? 'text-forest' : 'text-muted'}">${idx + 1}. ${st.label}</span>
+          </div>`;
+      }).join('');
+      document.getElementById('currentTrackLabel').textContent = TRACKING_STAGES[trackStage].label;
+    }
+
+    function advanceTrackingStage() {
+      trackStage = (trackStage + 1) % TRACKING_STAGES.length;
+      renderTracking();
+      showToast(`Stage: ${TRACKING_STAGES[trackStage].label}`);
+    }
+
+    /* ---------- Testimonials Slider ---------- */
+    function renderReview() {
+      const r = REVIEWS[reviewIdx];
+      document.getElementById('reviewText').textContent = r.text;
+      document.getElementById('reviewName').textContent = r.name;
+      document.getElementById('reviewRole').textContent = r.role;
+      document.getElementById('reviewAvatar').src = r.img;
+    }
+    function nextReview() { reviewIdx = (reviewIdx + 1) % REVIEWS.length; renderReview(); }
+    function prevReview() { reviewIdx = (reviewIdx - 1 + REVIEWS.length) % REVIEWS.length; renderReview(); }
+
+    /* ---------- Newsletter ---------- */
+    function handleNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      showToast('Subscribed to FOODORA chef updates!', 'gold');
+    }
+
+    /* ---------- Scroll Shadow & Reveal Observer ---------- */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('shadow-md', window.scrollY > 15);
+    });
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ---------- Initialize ---------- */
+    if (demoUser) document.getElementById('loginLabel').textContent = demoUser.name.split(' ')[0];
+    renderCategories();
+    renderRestaurants();
+    renderFoods();
+    renderCart();
+    renderWishlist();
+    renderTracking();
+    renderReview();
+  </script>
+</body>
+</html>
